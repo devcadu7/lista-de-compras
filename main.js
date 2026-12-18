@@ -84,4 +84,15 @@ function mostrarItem(){
 
         })
     })
+
+    const deletarObjetos = document.querySelectorAll(".deletar")
+
+    deletarObjetos.forEach( i => {
+        i.addEventListener('click', (evento) =>{
+            const valordoInput = evento.target.parentElement.parentElement.getAttribute('data-value')
+            listaDeItens.splice(valordoInput,1)
+            mostrarItem()
+
+         })
+    });
 }
