@@ -1,5 +1,5 @@
 let listaDeItens = []
-
+let itemAEditar = []
 
 const form = document.getElementById("form-itens")
 
@@ -37,6 +37,11 @@ function salvarItem() {
 
 }
 
+function itemEdicao() {
+    const itemEditado = document.querySelector(`[data-value ="${itemAEditar}"] input[type ="text"]`)
+    console.log(itemEditado.value)
+}
+
 function mostrarItem(){
     ulItens.innerHTML = ('')
     ulItensComprados.innerHTML = ('')
@@ -63,6 +68,8 @@ function mostrarItem(){
             <input type="text" class="is-size-5" value="${elemento.value}"></input>
         </div>
         <div>
+           <button onclick = "itemEdicao()"> <i class="fa-regular fa-floppy-disk is-clickable"></i> </button>
+            <i class="fa-regular is-clickable fa-pen-to-square editar"></i>
             <i class="fa-solid fa-trash is-clickable deletar"></i>
         </div>
     </li>
@@ -95,4 +102,15 @@ function mostrarItem(){
 
          })
     });
+
+    const editarItens = document.querySelectorAll(".editar")
+
+    editarItens.forEach(i => {
+        i.addEventListener('click', (evento) =>{
+            itemAEditar = evento.target.parentElement.parentElement.getAttribute('data-value')
+            mostrarItem()
+            console.log(itemAEditar)
+         })
+    })
+
 }

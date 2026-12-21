@@ -15,6 +15,7 @@
     --noite-brilho: #284572;
     --amarelo: #FFCD00;
     --caranguejo: #FD3321;
+    --verde: #3DDC84; /* salvar/confirmar; não existe na identidade */
     --branco: #FFFFFF;
 
     /* Derivados (sugestão): branco sobre a noite, para painel e texto secundário */
@@ -336,19 +337,51 @@ input {
     overflow-wrap: anywhere;
 }
 
-/* Lixeira: 44px de toque; vira vermelho cheio no hover */
-.deletar {
-    display: inline-grid;
-    place-items: center;
-    width: var(--alvo);
-    height: var(--alvo);
-    font-size: 1.125rem;
-    color: var(--caranguejo);
+/* Ações do item (salvar, editar, deletar): mesmo tamanho, espaçamento e comportamento.
+   A cor de cada uma diz o que ela faz; no hover o botão enche com a própria cor. */
+.item-compra > div:last-child {
+    display: flex;
+    align-items: center;
+    gap: .25rem;
 }
 
+.item-compra button,
+.editar,
+.deletar {
+    --cor: var(--branco);
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    box-sizing: border-box;
+    width: var(--alvo);
+    height: var(--alvo);
+    margin: 0;
+    padding: 0;
+    font-size: 1.125rem;
+    line-height: 1;
+    color: var(--cor);
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    cursor: pointer;
+}
+
+.item-compra button:hover,
+.editar:hover,
 .deletar:hover {
     color: var(--noite);
-    background: var(--caranguejo);
+    background: var(--cor);
+}
+
+/* Salvar: verde = confirmar */
+.item-compra button { --cor: var(--verde); }
+/* Editar: amarelo = cor de destaque do tema */
+.editar { --cor: var(--amarelo); }
+/* Lixeira: caranguejo = destrutivo */
+.deletar { --cor: var(--caranguejo); }
+
+.item-compra button i {
+    color: inherit;
 }
 
 /* ---------- Estado vazio: some assim que a lista tem algum <li> ---------- */
